@@ -1,98 +1,167 @@
+* {
+    box-sizing: border-box;
+}
+
 .movie-container {
     min-height: 100vh;
-    padding: 30px;
-    background: #101014;
-    color: #f4f4f6;
+    padding: 45px 5%;
+    background: #111214;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
 }
 
 .movie-container h2 {
-    margin-bottom: 30px;
-    text-align: center;
-    font-size: 30px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 35px;
+    padding-left: 15px;
+    border-left: 5px solid #ff7043;
 }
 
 .movie-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-    max-width: 1250px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 30px;
+    max-width: 1400px;
     margin: auto;
 }
 
+.movie-content video {
+    display: block;
+    width: calc(100% + 28px);
+    margin: 0 -14px 18px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #000;
+}
+
 .movie-card {
+    background: #1b1d20;
+    border: 1px solid #292c30;
+    border-radius: 14px;
     overflow: hidden;
-    background: #1a1a21;
-    border-radius: 16px;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .movie-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    transform: translateY(-7px);
+    border-color: #ff7043;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .movie-image {
     position: relative;
-    height: 380px;
+    height: 390px;
+    overflow: hidden;
 }
 
 .movie-image img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.movie-card:hover .movie-image img {
+    transform: scale(1.05);
 }
 
 .movie-rating {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    padding: 6px 12px;
-    background: rgba(0, 0, 0, 0.8);
-    border-radius: 20px;
-    color: #f5c518;
-    font-weight: bold;
+    top: 15px;
+    left: 15px;
+    padding: 9px 13px;
+    background: #ff7043;
+    color: #171717;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.movie-delete {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 15, 15, 0.8);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.movie-delete:hover {
+    background: #e63946;
+    border-color: #e63946;
+    transform: rotate(90deg);
 }
 
 .movie-content {
-    padding: 18px;
+    padding: 22px;
 }
 
 .movie-content h3 {
-    margin-bottom: 12px;
-    font-size: 20px;
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 16px;
+    color: #ffffff;
+    line-height: 1.4;
 }
 
 .movie-details {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    color: #a9a9b6;
+    margin-bottom: 17px;
 }
 
 .movie-details span {
-    padding: 5px 12px;
-    background: #272730;
-    border-radius: 20px;
+    padding: 7px 10px;
+    background: #292c30;
+    color: #c3c5ca;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .movie-description {
-    margin-bottom: 15px;
     font-size: 14px;
-    line-height: 1.6;
-    color: #a9a9b6;
+    line-height: 1.7;
+    color: #999da5;
+    margin-bottom: 20px;
+    min-height: 72px;
 }
 
 .movie-content video {
+    display: block;
     width: 100%;
-    border-radius: 10px;
-    background: black;
+    border-radius: 9px;
+    background: #000;
+    margin-bottom: 18px;
 }
 
-.movie-card-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 15px;
+.movie-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+}
+
+.movie-layout .movie-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.movie-layout .movie-form {
+    margin: 0;
 }
