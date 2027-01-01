@@ -1,5 +1,8 @@
 {
   "dependencies": {
-    "json-server": "^1.0.0-beta.15"
+    "@hookform/resolvers": "^7.1.2",
+    "json-server": "^1.0.0-beta.15",
+    "react-hook-form": "^7.95.0",
+    "zod": "^4.6.7"
   }
 }
